@@ -13,63 +13,20 @@ A new add-on for Plone Aurora.
 
 ## Installation
 
-To install your project, you must choose the method appropriate to your version of Volto.
+Add `aurora-sneridagh-dev` to the dependencies of your Plone Aurora app:
 
-
-### Volto 17 and earlier
-
-Create a new Volto project (you can skip this step if you already have one):
-
-```
-npm install -g yo @plone/generator-volto
-yo @plone/volto my-volto-project --addon aurora-sneridagh-dev
-cd my-volto-project
+```shell
+pnpm add aurora-sneridagh-dev
 ```
 
-Add `aurora-sneridagh-dev` to your package.json:
+Then add it to the add-ons in the app's `registry.config.ts`:
 
-```JSON
-"addons": [
-    "aurora-sneridagh-dev"
-],
+```ts
+import { addons } from '@plone/aurora/registry.config';
 
-"dependencies": {
-    "aurora-sneridagh-dev": "*"
-}
-```
+addons.push('aurora-sneridagh-dev');
 
-Download and install the new add-on by running:
-
-```
-yarn install
-```
-
-Start volto with:
-
-```
-yarn start
-```
-
-### Volto 18 and later
-
-Add `aurora-sneridagh-dev` to your `package.json`:
-
-```json
-"dependencies": {
-    "aurora-sneridagh-dev": "*"
-}
-```
-
-Add `aurora-sneridagh-dev` to your `volto.config.js`:
-
-```javascript
-const addons = ['aurora-sneridagh-dev'];
-```
-
-If this package provides a Volto theme, and you want to activate it, then add the following to your `volto.config.js`:
-
-```javascript
-const theme = 'aurora-sneridagh-dev';
+export { addons };
 ```
 
 ## Test installation
@@ -79,8 +36,11 @@ Visit http://localhost:3000/ in a browser, login, and check the awesome new feat
 
 ## Development
 
-The development of this add-on is done in isolation using a new approach using pnpm workspaces and latest `mrs-developer` and other Volto core improvements.
-For this reason, it only works with pnpm and Volto 18 (currently in alpha).
+This repository is a Plone Aurora app that installs the add-on from `packages/aurora-sneridagh-dev`.
+It's a standard React Router app: `app/`, `react-router.config.ts` and `vite.config.ts` come with `@plone/aurora`, from npm.
+The add-on and the app take their dependency versions from the pnpm catalog of `@plone/aurora`, with `catalog:`.
+The version of `@plone/aurora` is in the `configDependencies` of `pnpm-workspace.yaml`, and `.pnpmfile.cjs` loads its catalog.
+To upgrade Plone Aurora, run `pnpm add --config @plone/aurora@<version>`, then `make install`.
 
 
 ### Pre-requisites
@@ -89,6 +49,24 @@ For this reason, it only works with pnpm and Volto 18 (currently in alpha).
 -   [Make](https://6.docs.plone.org/install/create-project.html#make)
 -   [Docker](https://6.docs.plone.org/install/create-project.html#docker)
 
+Install and enable the latest Corepack. Corepack will resolve the pnpm version
+pinned by this repository's `packageManager` field.
+
+```shell
+npm install --global corepack@latest
+corepack enable
+```
+
+
+### Regenerate from the Cookieplone scaffold
+
+This project keeps its Cookieplone answers in `.cookieplone.json`. To apply the latest Aurora add-on scaffold, run this from the project directory:
+
+```shell
+uvx cookieplone -f --answers-file .cookieplone.json
+```
+
+Then carry over this project's customizations again: the image name and the `build-image` target in the `Makefile`, and the image labels in the `Dockerfile`.
 
 ### Make convenience commands
 
@@ -97,8 +75,9 @@ Run `make help` to list the available commands.
 ```text
 help                             Show this help
 install                          Installs the add-on in a development environment
-start                            Starts Volto, allowing reloading of the add-on during development
+start                            Starts Plone Aurora in development mode, reloading the add-on on changes
 build                            Build a production bundle for distribution of the project with the add-on
+typecheck                        Check the types of the app and the add-on
 i18n                             Sync i18n
 ci-i18n                          Check if i18n is not synced
 format                           Format codebase
@@ -114,8 +93,10 @@ acceptance-frontend-dev-start    Start acceptance frontend in development mode
 acceptance-frontend-prod-start   Start acceptance frontend in production mode
 acceptance-backend-start         Start backend acceptance server
 ci-acceptance-backend-start      Start backend acceptance server in headless mode for CI
-acceptance-test                  Start Cypress in interactive mode
-ci-acceptance-test               Run cypress tests in headless mode for CI
+install-acceptance               Install the Playwright browsers used by the acceptance tests
+acceptance-test                  Start the acceptance tests in interactive (UI) mode
+ci-acceptance-test               Run the acceptance tests in headless mode for CI
+build-image                      Build Docker Image
 ```
 
 ### Development environment set up
@@ -138,6 +119,35 @@ In a separate terminal session, start the frontend.
 
 ```shell
 make start
+```
+
+### Develop against an unreleased Plone Aurora
+
+The app installs the released Plone Aurora packages from npm.
+To develop against a branch of Plone Aurora that isn't released yet, check it out in `core/`.
+
+```shell
+make core
+```
+
+It clones the `main` branch of Plone Aurora in `core/`, links every `@plone/*` package to the one in `core/packages`, and builds them.
+Choose another branch, or your fork, with `CORE_BRANCH` and `CORE_REPOSITORY`.
+
+```shell
+make core CORE_BRANCH=my-feature CORE_REPOSITORY=git@github.com:me/aurora.git
+```
+
+`make start` then uses the source of the checkout, and reloads when you change it.
+After you pull changes in `core/`, run `make install build-core`.
+
+`pnpm-lock.yaml` doesn't change while `core/` exists, so you can't commit the checkout's versions by mistake.
+`.pnpmfile.cjs` does the linking, and only when `core/` exists.
+CI and the Docker image use the released packages: a frozen install refuses the checkout, and `.dockerignore` leaves it out.
+
+To use the released packages again, remove the checkout.
+
+```shell
+make remove-core
 ```
 
 ### Lint code
@@ -172,7 +182,7 @@ Run unit tests.
 make test
 ```
 
-### Run Cypress tests
+### Run acceptance tests
 
 Run each of these steps in separate terminal sessions.
 
@@ -188,7 +198,7 @@ In the second session, start the backend acceptance server.
 make acceptance-backend-start
 ```
 
-In the third session, start the Cypress interactive test runner.
+In the third session, start the acceptance test runner (Playwright UI).
 
 ```shell
 make acceptance-test
@@ -200,4 +210,4 @@ The project is licensed under the MIT license.
 
 ## Credits and Acknowledgements 🙏
 
-Crafted with care by **Generated using [Cookieplone (2.0.0b3)](https://github.com/plone/cookieplone) and [cookieplone-templates (6678734)](https://github.com/plone/cookieplone-templates/commit/6678734cc3713f3fab9ea510616cef59dc466514) on 2026-06-12 17:12:01.301296**. A special thanks to all contributors and supporters!
+Crafted with care by **Generated using [Cookieplone (2.0.0)](https://github.com/plone/cookieplone) and [cookieplone-templates (b043518)](https://github.com/plone/cookieplone-templates/commit/b04351899ba5de14714b724d40e4a2e8f4765bc7) on 2026-12-01 14:20:36.001015**. A special thanks to all contributors and supporters!

@@ -49,7 +49,7 @@ jobs:
           echo "BASE_TAG=sha-$(git rev-parse --short HEAD)" >> $GITHUB_OUTPUT
           echo "PLONE_VERSION=$(cat backend/version.txt)" >> $GITHUB_OUTPUT
           python3 -c 'import json; data = json.load(open("./frontend/mrs.developer.json")); print("VOLTO_VERSION=" + (data["core"].get("tag") or "latest"))' >> $GITHUB_OUTPUT
-          python3 -c 'import json; data = json.load(open("./aurora/mrs.developer.json")); print("AURORA_VERSION=" + (data["core"].get("tag") or "latest"))' >> $GITHUB_OUTPUT
+          echo "AURORA_VERSION=$(grep -E "^\s+'@plone/aurora':" ./aurora/pnpm-workspace.yaml | awk '{print $2}')" >> $GITHUB_OUTPUT
 
       - uses: dorny/paths-filter@v4
         id: filter

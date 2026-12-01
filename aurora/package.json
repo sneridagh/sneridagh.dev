@@ -1,27 +1,28 @@
 {
   "name": "aurora-sneridagh-dev-dev",
+  "private": true,
   "version": "1.0.0",
   "description": "A new add-on for Plone Aurora.",
   "author": "Victor Fernandez de Alba",
   "homepage": "https://github.com/collective/aurora-sneridagh-dev",
   "license": "MIT",
+  "type": "module",
   "keywords": [
-    "volto-addon",
-    "volto",
+    "aurora",
     "plone",
     "react"
   ],
   "scripts": {
     "preinstall": "npx only-allow pnpm",
-    "dev": "REGISTRYCONFIG=$(pwd)/registry.config.ts pnpm --filter @plone/aurora dev",
-    "start": "REGISTRYCONFIG=$(pwd)/registry.config.ts pnpm --filter @plone/aurora dev",
-    "start:prod": "pnpm --filter @plone/aurora start:prod",
-    "build": "REGISTRYCONFIG=$(pwd)/registry.config.ts pnpm --filter @plone/aurora build",
-    "build:deps": "pnpm --filter @plone/registry --filter @plone/components build",
-    "i18n": "pnpm --filter aurora-sneridagh-dev i18n && VOLTOCONFIG=$(pwd)/volto.config.js pnpm --filter @plone/volto i18n",
+    "dev": "react-router dev",
+    "start": "react-router dev",
+    "build": "react-router build",
+    "start:prod": "node server.js ./build/server/index.js",
+    "typecheck": "react-router typegen && tsc",
+    "i18n": "pnpm --filter aurora-sneridagh-dev i18n",
     "test": "pnpm --filter aurora-sneridagh-dev exec vitest --passWithNoTests",
-    "lint": "REGISTRYCONFIG=$(pwd)/registry.config.ts eslint --max-warnings=0 'packages/**/*.{js,jsx,ts,tsx}'",
-    "lint:fix": "REGISTRYCONFIG=$(pwd)/registry.config.ts eslint --fix 'packages/**/*.{js,jsx,ts,tsx}'",
+    "lint": "eslint --max-warnings=0 'packages/**/*.{js,jsx,ts,tsx}'",
+    "lint:fix": "eslint --fix 'packages/**/*.{js,jsx,ts,tsx}'",
     "prettier": "prettier --check 'packages/**/*.{js,jsx,ts,tsx}'",
     "prettier:fix": "prettier --write 'packages/**/*.{js,jsx,ts,tsx}' ",
     "stylelint": "stylelint 'packages/**/*.{css,scss,less}' --allow-empty-input",
@@ -30,16 +31,38 @@
     "release": "pnpm --filter aurora-sneridagh-dev release",
     "release-major-alpha": "pnpm --filter aurora-sneridagh-dev release-major-alpha",
     "release-alpha": "pnpm --filter aurora-sneridagh-dev release-alpha",
-    "storybook": "VOLTOCONFIG=$(pwd)/volto.config.js pnpm --filter @plone/volto storybook dev -p 6006 -c $(pwd)/.storybook",
-    "storybook-build": "VOLTOCONFIG=$(pwd)/volto.config.js pnpm --filter @plone/volto build-storybook -c $(pwd)/.storybook"
+    "test:acceptance": "playwright test",
+    "test:acceptance:ui": "playwright test --ui"
   },
   "dependencies": {
-    "@plone/registry": "workspace:*",
-    "@plone/aurora": "workspace:*",
-    "aurora-sneridagh-dev": "workspace:*"
+    "@plone/aurora": "catalog:",
+    "aurora-sneridagh-dev": "workspace:*",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "react-router": "catalog:"
   },
   "devDependencies": {
-    "mrs-developer": "^2.2.0"
+    "@axe-core/playwright": "catalog:",
+    "@playwright/test": "catalog:",
+    "@react-router/dev": "catalog:",
+    "@types/node": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "axe-core": "catalog:",
+    "eslint": "catalog:",
+    "eslint-config-prettier": "catalog:",
+    "eslint-plugin-jsx-a11y": "catalog:",
+    "eslint-plugin-react": "catalog:",
+    "eslint-plugin-react-hooks": "catalog:",
+    "globals": "catalog:",
+    "playwright": "catalog:",
+    "prettier": "catalog:",
+    "stylelint": "catalog:",
+    "stylelint-config-idiomatic-order": "catalog:",
+    "stylelint-prettier": "catalog:",
+    "typescript": "catalog:",
+    "typescript-eslint": "catalog:",
+    "vite": "catalog:"
   },
   "packageManager": "pnpm@12.14.0"
 }

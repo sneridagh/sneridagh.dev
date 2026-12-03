@@ -4,21 +4,20 @@
  *
  * The styles loader of @plone/registry imports this file in the Public UI
  * only, after Agave's. The rules are in `@layer custom`, after Agave's own
- * frame rules, and every selector is wrapped in `:where()`. Agave already
- * loads Tailwind: don't import it again.
+ * frame rules, and every selector is wrapped in `:where()`. The values come
+ * from the tokens in `tokens.css`. Agave already loads Tailwind: don't import
+ * it again.
  */
 
 @layer custom {
   /* ── The page: light Metropolis on white ── */
-  :where(:root .app-slot) {
-    font-weight: var(--font-weight-body, 300);
+  :where(.app-slot) {
+    font-weight: var(--body-weight);
   }
 
   /* ── HEADER: the links row, the big logo and the bold navigation ── */
   :where(#header) {
     border-bottom: 0;
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
   }
   :where(#header .sneridagh-topbar) {
     font-size: var(--font-size-xs);
@@ -36,8 +35,8 @@
     list-style: none;
 
     :where(li + li)::before {
-      padding: 0 10px;
       content: '|' / '';
+      padding-inline: 10px;
     }
 
     :where(a) {
@@ -55,31 +54,22 @@
     padding-block: 25px 15px;
   }
   :where(#header .logo img) {
-    height: 100px;
+    height: var(--logo-height);
   }
   :where(#header .header-logo-nav-tools-wrapper .navigation) {
     :where(li a.react-aria-Link) {
-      padding: 20px 0 6px;
+      padding: var(--space-m) 0 6px;
       border-radius: 0;
-      border-bottom: 9px solid transparent;
-      margin-left: 20px;
+      border-bottom: var(--nav-rule-width) solid transparent;
+      margin-left: var(--space-m);
       color: var(--foreground);
       font-size: var(--font-size);
-      font-weight: 700;
+      font-weight: var(--heading-weight);
 
-      &:where([data-hovered]),
-      &:where(:hover) {
+      &:where(:hover, [data-hovered], [aria-current], [data-current]) {
         border-bottom-color: var(--foreground);
         background: transparent;
         color: var(--foreground);
-      }
-
-      &:where([aria-current]),
-      &:where([data-current]) {
-        border-bottom-color: var(--foreground);
-        background: transparent;
-        color: var(--foreground);
-        font-weight: 700;
       }
     }
   }
@@ -107,31 +97,32 @@
     }
 
     :where(button svg) {
-      width: 36px;
-      height: 36px;
+      width: var(--search-icon-size);
+      height: var(--search-icon-size);
     }
   }
 
-  /* ── BREADCRUMBS: a grey band ── */
+  /* ── BREADCRUMBS: a grey band, the links as large as the text ── */
   :where(#header .breadcrumbs) {
     border-top: 0;
-    background: var(--sneridagh-band);
+    background: var(--breadcrumbs-background);
 
     :where(.react-aria-Breadcrumbs) {
       justify-content: flex-start;
       color: var(--foreground);
-      font-size: var(--font-size-xs);
-      padding-block: 9px;
+      font-size: var(--font-size);
+      padding-block: var(--breadcrumbs-padding);
     }
 
     :where(.react-aria-Link) {
       color: var(--brand);
-      font-weight: 300;
+      font-weight: var(--body-weight);
       text-decoration: underline;
 
       &:where([data-current]) {
         color: var(--foreground);
-        font-weight: 700;
+        font-size: var(--font-size-xs);
+        font-weight: var(--heading-weight);
         text-decoration: none;
       }
     }
@@ -144,32 +135,28 @@
 
   /* ── The lead image of a blog post, the whole width of the layout ── */
   :where(.content-area .sneridagh-lead-image) {
-    max-width: var(--layout-container-width, 1440px);
-    margin: 0 auto 60px;
+    max-width: var(--layout-container-width, var(--container-width));
+    margin: 0 auto var(--block-h3-spacing-before);
 
     :where(img) {
       display: block;
       width: 100%;
       height: auto;
-      aspect-ratio: 24 / 11;
+      aspect-ratio: var(--lead-image-ratio);
       object-fit: cover;
     }
-  }
-  /* the image sits right under the breadcrumbs */
-  :where(.content-area:has(> .sneridagh-lead-image)) {
-    padding-top: 0;
   }
 
   /* ── FOOTER: a grey band, everything centred ── */
   :where(#footer) {
     padding: 0;
     border-top: 0;
-    margin-top: 18px;
+    margin-top: var(--footer-offset);
     font-size: var(--font-size);
     text-align: center;
   }
   :where(#footer .sneridagh-footer) {
-    padding-block: 80px;
+    padding-block: var(--footer-spacing);
     text-align: center;
 
     > :where(.section-inner-container) {
@@ -183,17 +170,17 @@
     }
 
     :where(.sneridagh-footer__logo) {
-      margin: 0 0 10px;
+      margin: 0 0 var(--footer-gap);
 
       :where(img) {
         display: block;
         width: auto;
-        height: 40px;
+        height: var(--footer-logo-height);
       }
     }
 
     :where(.sneridagh-footer__message) {
-      margin: 10px 0;
+      margin-block: var(--footer-gap);
     }
 
     :where(.sneridagh-footer__powered-by) {
@@ -201,16 +188,12 @@
     }
 
     :where(.sneridagh-footer__branding) {
-      padding: 10px 0;
       color: var(--brand);
+      padding-block: var(--footer-gap);
 
       :where(a) {
-        color: var(--sneridagh-footer-link);
-        font-size: 18px;
-      }
-
-      :where([role='img']) {
-        color: red;
+        color: var(--footer-link);
+        font-size: var(--font-size);
       }
     }
   }

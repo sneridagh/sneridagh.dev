@@ -5,7 +5,9 @@
  * The styles loader of @plone/registry imports this file in both the Public
  * UI and the CMSUI editor, inside the `plone-content` cascade layer, after
  * the content styles of the framework packages and Agave. Don't declare a
- * `@layer` here. Every selector is wrapped in `:where()`.
+ * `@layer` here. Every selector is wrapped in `:where()`, and targets the
+ * classes of the blocks, never bare elements. The values come from the
+ * tokens in `tokens.css`.
  */
 
 /* Metropolis, the typeface of the site */
@@ -68,26 +70,22 @@
 
 /* ── Text: light Metropolis, no hyphenation ── */
 :where(.content-area) {
-  font-weight: var(--font-weight-body, 300);
+  font-weight: var(--body-weight);
 }
 :where(.content-area .slate-p) {
   hyphens: none;
 }
-:where(.content-area :is(strong, b, .slate-bold)) {
-  font-weight: 700;
+:where(.content-area .slate-bold) {
+  font-weight: var(--heading-weight);
 }
 
 /* ── Headings: the gap after them, as on the Volto site ── */
 :where(.content-area .slate-h2) {
-  --block-spacing-after: 40px;
+  --block-spacing-after: var(--space-2xl);
+  line-height: var(--line-height-snug); /* 36px */
 }
 :where(.content-area .slate-h3) {
-  --block-spacing-after: 20px;
-}
-:where(.content-area .slate-h2) {
-  line-height: 1.2; /* 36px */
-}
-:where(.content-area .slate-h3) {
+  --block-spacing-after: var(--space-m);
   line-height: 1.25; /* 30px */
 }
 
@@ -98,83 +96,63 @@
   text-align: center;
 }
 
-/* ── Links in text ── */
+/* ── Links in text: as light as the text around them ── */
 :where(.content-area .slate-a) {
   font-weight: inherit;
-  text-decoration-thickness: 1px;
+  text-decoration-thickness: var(--border-width);
 }
 :where(.content-area .slate-a .react-aria-Link) {
   font-weight: inherit;
 }
 
-/* ── Inline code ── */
-:where(.content-area :is(.slate-p, .slate-li, .block-p__item) code) {
-  padding: 0.2em;
-  border-radius: 3px;
-  background-color: rgb(175 184 193 / 20%);
-  font-size: 0.9em;
-  hyphens: none;
-}
-
 /* ── Teasers: the blog posts on the front page ──
-   No card: the image, then the title in bold. The first teaser of a run is
-   the lead story, with its image above the title. The ones after it put
-   their image beside the title, on the left and on the right in turn,
-   separated by a rule, as in the front page of the Volto site. */
+   No card: the image, then the title in bold, and a rule under each one.
+   The first teaser of a run is the lead story, with its image above the
+   title. The ones after it put their image beside the title, on the left
+   and on the right in turn, as in the front page of the Volto site.
+   The card tokens (--card-background, --card-shadow, --card-radius,
+   --card-lift, --card-image-rule) already make the card flat. */
 :where(.content-area .block-teaser) {
-  --block-spacing-after: 40px;
+  --block-spacing-after: var(--teaser-spacing);
 }
 :where(.content-area .block-teaser__item) {
   overflow: visible;
+  padding-bottom: var(--teaser-spacing);
   border: 0;
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
-  gap: 40px;
+  border-bottom: var(--teaser-rule);
+  gap: var(--teaser-spacing);
 }
-:where(.content-area .block-teaser__image) {
-  border: 0;
+:where(.content-area .block-teaser .react-aria-Link:hover .block-teaser__item) {
+  border-bottom-color: var(--foreground);
 }
 :where(.content-area .block-teaser__image img) {
-  border-radius: 0;
   aspect-ratio: 16 / 9;
 }
 :where(.content-area .block-teaser__content) {
-  padding: 0;
-  background: transparent;
-  gap: 20px;
+  padding: 0 0 var(--space-m);
+  gap: var(--space-m);
 }
 :where(.content-area .block-teaser__title) {
   font-size: var(--font-size-2xl);
-  font-weight: 700;
-  line-height: 1.2;
+  font-weight: var(--heading-weight);
+  line-height: var(--line-height-snug);
 }
 :where(.content-area .block-teaser__description) {
   color: var(--foreground);
   font-size: var(--font-size);
   line-height: var(--line-height);
 }
-:where(.content-area .block-teaser .react-aria-Link) {
-  &:where(:hover) :where(.block-teaser__item) {
-    box-shadow: none;
-    transform: none;
-  }
-
-  &:where(:hover) :where(.block-teaser__title) {
-    text-decoration: underline;
-  }
+:where(
+  .content-area .block-teaser .react-aria-Link:hover .block-teaser__title
+) {
+  text-decoration: underline;
 }
-/* the teasers after the lead story */
+/* the teasers after the lead story: the image beside the text */
 :where(.content-area .block-teaser + .block-teaser) {
-  > :where(.block-inner-container) {
-    padding-top: 40px;
-    border-top: 1px solid #b8b2b2;
-  }
-
   :where(.block-teaser__item) {
     display: grid;
     align-items: start;
-    gap: 20px;
+    gap: var(--teaser-columns-gap);
     grid-template-columns: 1fr 1fr;
   }
 

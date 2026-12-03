@@ -7,17 +7,22 @@
  * the token contract of @plone/theming and after Agave's values, so the last
  * value wins. Don't declare a `@layer` here.
  *
- * Plain white page, black text in Metropolis, a light grey footer and
- * breadcrumbs band, no gradients, square corners, and the Volto Light Theme
- * container widths (1440px layout, 940px default, 620px narrow).
- *
  * Values only, on `:where(.app-slot, .content-area)`, so they never reach the
  * CMSUI's own interface. The derived tokens (--border, --input, --muted,
  * --muted-foreground) stay computed by @plone/theming.
+ *
+ * TOKENS
+ *   1. The contract of @plone/theming and Agave's tokens: the values only.
+ *   2. This theme's own tokens, which only its `content.css` and
+ *      `publicui.css` read. Their names stay out of Tailwind's namespaces
+ *      (`--font-*`, `--text-*`, `--spacing`, `--radius-*`, …).
  */
 
+/* ┌──────────────────────────────────────────────────────────────────┐
+   │ 1. CONTRACT AND AGAVE TOKENS                                      │
+   └──────────────────────────────────────────────────────────────────┘ */
 :where(.app-slot, .content-area) {
-  /* colours */
+  /* colours: black on white, the links of Volto Light Theme */
   --background: #ffffff;
   --foreground: #000000;
   --brand: #0070a2;
@@ -32,17 +37,11 @@
   --shadow: none;
   --blur: 0px;
 
-  /* the grey band of the breadcrumbs (Volto Light Theme's $grey) */
-  --sneridagh-band: #ecebeb;
-  /* the links of the footer branding */
-  --sneridagh-footer-link: #205c90;
-
-  /* fonts and type */
+  /* type: Metropolis, 18px on a 24px line */
   --font-body: 'Metropolis', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-heading: var(--font-body);
   --font-meta: var(--font-body);
   --font-size: 18px;
-  --font-weight-body: 300;
   --heading-weight: 700;
   --heading-tracking: normal;
   --title-tracking: normal;
@@ -50,8 +49,8 @@
   --line-height-prose: 1.3333;
   --line-height-snug: 1.2;
   --line-height-tight: 1.1667; /* 56px on the 48px title */
-  --font-size-sm: 16px;
   --font-size-xs: 14px;
+  --font-size-sm: 16px;
   --font-size-md: 20px;
   --font-size-lg: 20px;
   --font-size-xl: 24px; /* h3 */
@@ -59,23 +58,24 @@
   --font-size-3xl: 48px; /* the page title */
   --font-size-display: 48px;
 
-  /* shapes */
+  /* shapes: square, flat cards */
   --radius: 0px;
   --card-radius: 0px;
-  --border-width: 1px;
   --card-background: transparent;
   --card-shadow: none;
   --card-lift: 0px;
   --card-image-rule: none;
   --quote-image: none;
 
-  /* layout: the widths of Volto Light Theme */
+  /* layout: the widths of Volto Light Theme; the content starts right
+     under the header and ends right above the footer's own margin */
   --container-width: 1440px;
   --text-width: 620px;
   --default-container-width: 940px;
-  --align: center; /* the page title, as on the Volto site */
-  --nav-align: center;
   --gutter: 18px;
+  --content-spacing: 0px;
+  --align: center; /* the page title */
+  --nav-align: center;
 }
 
 /* The stack of blocks: the spacing of Volto Light Theme */
@@ -84,4 +84,31 @@
   --block-h2-spacing-before: 80px;
   --block-h3-spacing-before: 60px;
   --block-title-spacing-after: 80px;
+  --block-code-background: rgb(175 184 193 / 20%);
+}
+
+/* ┌──────────────────────────────────────────────────────────────────┐
+   │ 2. THIS THEME'S TOKENS                                            │
+   └──────────────────────────────────────────────────────────────────┘ */
+:where(.app-slot, .content-area) {
+  --body-weight: 300; /* the weight of running text, as --heading-weight */
+  /* the front page teasers: a rule under each, and the room around it */
+  --teaser-rule: var(--border-width) solid var(--foreground);
+  --teaser-spacing: var(--space-2xl); /* 40px */
+  --teaser-columns-gap: var(--space-m); /* 20px */
+  /* the lead image of a blog post */
+  --lead-image-ratio: 24 / 11;
+  /* the header */
+  --logo-height: 100px;
+  --search-icon-size: 36px;
+  --nav-rule-width: 9px; /* the line under the current navigation item */
+  /* the breadcrumbs: a grey band */
+  --breadcrumbs-background: #ecebeb;
+  --breadcrumbs-padding: var(--space-m); /* 20px */
+  /* the footer */
+  --footer-spacing: 80px; /* above and below its content */
+  --footer-gap: 10px; /* between its lines */
+  --footer-offset: 18px; /* the room above the footer */
+  --footer-logo-height: 40px;
+  --footer-link: #205c90;
 }

@@ -1,0 +1,1 @@
+Fixed the lead image of a blog post loading a far larger scale than it renders, by setting its `sizes` attribute. @sneridagh

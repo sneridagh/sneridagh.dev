@@ -1,0 +1,1 @@
+Theme the Aurora site like the Volto site, on top of Agave: Metropolis, the colours, widths and spacing of Volto Light Theme, the links row above the header, the grey breadcrumbs and footer, the front page teasers, and the lead image of blog posts. @sneridagh

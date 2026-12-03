@@ -27,6 +27,7 @@
     "release-alpha": "release-it --preRelease=alpha"
   },
   "peerDependencies": {
+    "@plone/layout": "catalog:",
     "@plone/registry": "catalog:",
     "i18next": "catalog:",
     "react": "catalog:",
@@ -34,6 +35,7 @@
   },
   "devDependencies": {
     "@plone/icons": "catalog:",
+    "@plone/layout": "catalog:",
     "@plone/registry": "catalog:",
     "@plone/scripts": "catalog:",
     "@plone/types": "catalog:",

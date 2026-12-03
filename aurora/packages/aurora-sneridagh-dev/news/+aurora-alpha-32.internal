@@ -1,0 +1,1 @@
+Update Plone Aurora to 1.0.0-alpha.32, and regenerate the app from the current Cookieplone Aurora add-on template, which adds the `styles/` files of the theming story and drops Storybook. @sneridagh

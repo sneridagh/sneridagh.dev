@@ -1,0 +1,217 @@
+/*
+ * Public UI styles of aurora-sneridagh-dev: the page frame of sneridagh.dev,
+ * as the Volto site shows it.
+ *
+ * The styles loader of @plone/registry imports this file in the Public UI
+ * only, after Agave's. The rules are in `@layer custom`, after Agave's own
+ * frame rules, and every selector is wrapped in `:where()`. Agave already
+ * loads Tailwind: don't import it again.
+ */
+
+@layer custom {
+  /* ── The page: light Metropolis on white ── */
+  :where(:root .app-slot) {
+    font-weight: var(--font-weight-body, 300);
+  }
+
+  /* ── HEADER: the links row, the big logo and the bold navigation ── */
+  :where(#header) {
+    border-bottom: 0;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  :where(#header .sneridagh-topbar) {
+    font-size: var(--font-size-xs);
+
+    > :where(.section-inner-container) {
+      display: flex;
+      justify-content: flex-end;
+      padding-top: var(--space-s);
+    }
+  }
+  :where(#header .sneridagh-topbar__links) {
+    display: flex;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+
+    :where(li + li)::before {
+      padding: 0 10px;
+      content: '|' / '';
+    }
+
+    :where(a) {
+      color: var(--foreground);
+      font-size: inherit;
+      text-decoration: none;
+
+      &:where(:hover, [data-hovered]) {
+        text-decoration: underline;
+      }
+    }
+  }
+  :where(#header .header-logo-nav-tools-wrapper > .section-inner-container) {
+    min-height: 0;
+    padding-block: 25px 15px;
+  }
+  :where(#header .logo img) {
+    height: 100px;
+  }
+  :where(#header .header-logo-nav-tools-wrapper .navigation) {
+    :where(li a.react-aria-Link) {
+      padding: 20px 0 6px;
+      border-radius: 0;
+      border-bottom: 9px solid transparent;
+      margin-left: 20px;
+      color: var(--foreground);
+      font-size: var(--font-size);
+      font-weight: 700;
+
+      &:where([data-hovered]),
+      &:where(:hover) {
+        border-bottom-color: var(--foreground);
+        background: transparent;
+        color: var(--foreground);
+      }
+
+      &:where([aria-current]),
+      &:where([data-current]) {
+        border-bottom-color: var(--foreground);
+        background: transparent;
+        color: var(--foreground);
+        font-weight: 700;
+      }
+    }
+  }
+  /* The search: a big magnifier and a field without a box */
+  :where(#header .searchwidget) {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: var(--foreground);
+
+    &:where(:hover) {
+      border: 0;
+    }
+
+    :where(input) {
+      width: calc(var(--space) * 7);
+      padding-bottom: 2px;
+      border-bottom: var(--border-width) solid transparent;
+      font-size: var(--font-size-xs);
+
+      &:where(:focus) {
+        border-bottom-color: var(--foreground);
+      }
+    }
+
+    :where(button svg) {
+      width: 36px;
+      height: 36px;
+    }
+  }
+
+  /* ── BREADCRUMBS: a grey band ── */
+  :where(#header .breadcrumbs) {
+    border-top: 0;
+    background: var(--sneridagh-band);
+
+    :where(.react-aria-Breadcrumbs) {
+      justify-content: flex-start;
+      color: var(--foreground);
+      font-size: var(--font-size-xs);
+      padding-block: 9px;
+    }
+
+    :where(.react-aria-Link) {
+      color: var(--brand);
+      font-weight: 300;
+      text-decoration: underline;
+
+      &:where([data-current]) {
+        color: var(--foreground);
+        font-weight: 700;
+        text-decoration: none;
+      }
+    }
+
+    :where(.react-aria-Breadcrumb:not(:last-child))::after {
+      color: var(--foreground);
+      content: '›' / '';
+    }
+  }
+
+  /* ── The lead image of a blog post, the whole width of the layout ── */
+  :where(.content-area .sneridagh-lead-image) {
+    max-width: var(--layout-container-width, 1440px);
+    margin: 0 auto 60px;
+
+    :where(img) {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 24 / 11;
+      object-fit: cover;
+    }
+  }
+  /* the image sits right under the breadcrumbs */
+  :where(.content-area:has(> .sneridagh-lead-image)) {
+    padding-top: 0;
+  }
+
+  /* ── FOOTER: a grey band, everything centred ── */
+  :where(#footer) {
+    padding: 0;
+    border-top: 0;
+    margin-top: 18px;
+    font-size: var(--font-size);
+    text-align: center;
+  }
+  :where(#footer .sneridagh-footer) {
+    padding-block: 80px;
+    text-align: center;
+
+    > :where(.section-inner-container) {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+
+      &::before {
+        display: none;
+      }
+    }
+
+    :where(.sneridagh-footer__logo) {
+      margin: 0 0 10px;
+
+      :where(img) {
+        display: block;
+        width: auto;
+        height: 40px;
+      }
+    }
+
+    :where(.sneridagh-footer__message) {
+      margin: 10px 0;
+    }
+
+    :where(.sneridagh-footer__powered-by) {
+      color: var(--foreground);
+    }
+
+    :where(.sneridagh-footer__branding) {
+      padding: 10px 0;
+      color: var(--brand);
+
+      :where(a) {
+        color: var(--sneridagh-footer-link);
+        font-size: 18px;
+      }
+
+      :where([role='img']) {
+        color: red;
+      }
+    }
+  }
+}

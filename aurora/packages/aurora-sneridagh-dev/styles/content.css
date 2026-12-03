@@ -1,0 +1,204 @@
+/*
+ * Block content styles of aurora-sneridagh-dev: the blocks of sneridagh.dev,
+ * as the Volto site shows them.
+ *
+ * The styles loader of @plone/registry imports this file in both the Public
+ * UI and the CMSUI editor, inside the `plone-content` cascade layer, after
+ * the content styles of the framework packages and Agave. Don't declare a
+ * `@layer` here. Every selector is wrapped in `:where()`.
+ */
+
+/* Metropolis, the typeface of the site */
+@font-face {
+  font-display: swap;
+  font-family: 'Metropolis';
+  font-style: normal;
+  font-weight: 300;
+  src: url('./fonts/Metropolis-Light.woff2') format('woff2');
+}
+@font-face {
+  font-display: swap;
+  font-family: 'Metropolis';
+  font-style: italic;
+  font-weight: 300;
+  src: url('./fonts/Metropolis-LightItalic.woff2') format('woff2');
+}
+@font-face {
+  font-display: swap;
+  font-family: 'Metropolis';
+  font-style: normal;
+  font-weight: 400;
+  src: url('./fonts/Metropolis-Regular.woff2') format('woff2');
+}
+@font-face {
+  font-display: swap;
+  font-family: 'Metropolis';
+  font-style: italic;
+  font-weight: 400;
+  src: url('./fonts/Metropolis-RegularItalic.woff2') format('woff2');
+}
+@font-face {
+  font-display: swap;
+  font-family: 'Metropolis';
+  font-style: normal;
+  font-weight: 500;
+  src: url('./fonts/Metropolis-Medium.woff2') format('woff2');
+}
+@font-face {
+  font-display: swap;
+  font-family: 'Metropolis';
+  font-style: italic;
+  font-weight: 500;
+  src: url('./fonts/Metropolis-MediumItalic.woff2') format('woff2');
+}
+@font-face {
+  font-display: swap;
+  font-family: 'Metropolis';
+  font-style: normal;
+  font-weight: 700;
+  src: url('./fonts/Metropolis-Bold.woff2') format('woff2');
+}
+@font-face {
+  font-display: swap;
+  font-family: 'Metropolis';
+  font-style: italic;
+  font-weight: 700;
+  src: url('./fonts/Metropolis-BoldItalic.woff2') format('woff2');
+}
+
+/* ── Text: light Metropolis, no hyphenation ── */
+:where(.content-area) {
+  font-weight: var(--font-weight-body, 300);
+}
+:where(.content-area .slate-p) {
+  hyphens: none;
+}
+:where(.content-area :is(strong, b, .slate-bold)) {
+  font-weight: 700;
+}
+
+/* ── Headings: the gap after them, as on the Volto site ── */
+:where(.content-area .slate-h2) {
+  --block-spacing-after: 40px;
+}
+:where(.content-area .slate-h3) {
+  --block-spacing-after: 20px;
+}
+:where(.content-area .slate-h2) {
+  line-height: 1.2; /* 36px */
+}
+:where(.content-area .slate-h3) {
+  line-height: 1.25; /* 30px */
+}
+
+/* ── The page title: centred, 48px ── */
+:where(.content-area .slate-title) {
+  font-size: var(--font-size-3xl);
+  overflow-wrap: break-word;
+  text-align: center;
+}
+
+/* ── Links in text ── */
+:where(.content-area .slate-a) {
+  font-weight: inherit;
+  text-decoration-thickness: 1px;
+}
+:where(.content-area .slate-a .react-aria-Link) {
+  font-weight: inherit;
+}
+
+/* ── Inline code ── */
+:where(.content-area :is(.slate-p, .slate-li, .block-p__item) code) {
+  padding: 0.2em;
+  border-radius: 3px;
+  background-color: rgb(175 184 193 / 20%);
+  font-size: 0.9em;
+  hyphens: none;
+}
+
+/* ── Teasers: the blog posts on the front page ──
+   No card: the image, then the title in bold. The first teaser of a run is
+   the lead story, with its image above the title. The ones after it put
+   their image beside the title, on the left and on the right in turn,
+   separated by a rule, as in the front page of the Volto site. */
+:where(.content-area .block-teaser) {
+  --block-spacing-after: 40px;
+}
+:where(.content-area .block-teaser__item) {
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  gap: 40px;
+}
+:where(.content-area .block-teaser__image) {
+  border: 0;
+}
+:where(.content-area .block-teaser__image img) {
+  border-radius: 0;
+  aspect-ratio: 16 / 9;
+}
+:where(.content-area .block-teaser__content) {
+  padding: 0;
+  background: transparent;
+  gap: 20px;
+}
+:where(.content-area .block-teaser__title) {
+  font-size: var(--font-size-2xl);
+  font-weight: 700;
+  line-height: 1.2;
+}
+:where(.content-area .block-teaser__description) {
+  color: var(--foreground);
+  font-size: var(--font-size);
+  line-height: var(--line-height);
+}
+:where(.content-area .block-teaser .react-aria-Link) {
+  &:where(:hover) :where(.block-teaser__item) {
+    box-shadow: none;
+    transform: none;
+  }
+
+  &:where(:hover) :where(.block-teaser__title) {
+    text-decoration: underline;
+  }
+}
+/* the teasers after the lead story */
+:where(.content-area .block-teaser + .block-teaser) {
+  > :where(.block-inner-container) {
+    padding-top: 40px;
+    border-top: 1px solid #b8b2b2;
+  }
+
+  :where(.block-teaser__item) {
+    display: grid;
+    align-items: start;
+    gap: 20px;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  /* a teaser without an image keeps its text on its own side */
+  :where(.block-teaser__image:empty) {
+    display: block;
+  }
+}
+/* every other one has its image on the right */
+:where(.content-area .block-teaser + .block-teaser:nth-child(odd)) {
+  :where(.block-teaser__image) {
+    order: 2;
+  }
+}
+@container content (max-width: 768px) {
+  :where(.content-area .block-teaser + .block-teaser .block-teaser__item) {
+    grid-template-columns: 1fr;
+  }
+  :where(.content-area .block-teaser .block-teaser__image) {
+    order: 0;
+  }
+}
+
+/* ── HTML blocks are centred, as on the Volto site ── */
+:where(.content-area .block-html) {
+  text-align: center;
+}

@@ -3,7 +3,6 @@
 A new add-on for Plone Aurora.
 
 [![npm](https://img.shields.io/npm/v/aurora-sneridagh-dev)](https://www.npmjs.com/package/aurora-sneridagh-dev)
-[![](https://img.shields.io/badge/-Storybook-ff4785?logo=Storybook&logoColor=white&style=flat-square)](https://collective.github.io/aurora-sneridagh-dev/)
 [![Code analysis checks](https://github.com/collective/aurora-sneridagh-dev/actions/workflows/code.yml/badge.svg)](https://github.com/collective/aurora-sneridagh-dev/actions/workflows/code.yml)
 [![Unit tests](https://github.com/collective/aurora-sneridagh-dev/actions/workflows/unit.yml/badge.svg)](https://github.com/collective/aurora-sneridagh-dev/actions/workflows/unit.yml)
 
@@ -66,7 +65,7 @@ This project keeps its Cookieplone answers in `.cookieplone.json`. To apply the 
 uvx cookieplone -f --answers-file .cookieplone.json
 ```
 
-Then carry over this project's customizations again: the image name and the `build-image` target in the `Makefile`, and the image labels in the `Dockerfile`.
+Then carry over this project's customizations again: the image name and the `build-image` target in the `Makefile`, the image labels in the `Dockerfile`, and the theme in `packages/aurora-sneridagh-dev/styles/`.
 
 ### Make convenience commands
 
@@ -87,8 +86,6 @@ release-dry-run                  Dry-run the release of the add-on on npmjs.org
 test                             Run unit tests
 ci-test                          Run unit tests in CI
 backend-docker-start             Starts a Docker-based backend for development
-storybook-start                  Start Storybook server on port 6006
-storybook-build                  Build Storybook
 acceptance-frontend-dev-start    Start acceptance frontend in development mode
 acceptance-frontend-prod-start   Start acceptance frontend in production mode
 acceptance-backend-start         Start backend acceptance server
@@ -210,4 +207,4 @@ The project is licensed under the MIT license.
 
 ## Credits and Acknowledgements 🙏
 
-Crafted with care by **Generated using [Cookieplone (2.0.0)](https://github.com/plone/cookieplone) and [cookieplone-templates (b043518)](https://github.com/plone/cookieplone-templates/commit/b04351899ba5de14714b724d40e4a2e8f4765bc7) on 2026-12-01 14:20:36.001015**. A special thanks to all contributors and supporters!
+Crafted with care by **Generated using [Cookieplone (2.0.0)](https://github.com/plone/cookieplone) and [cookieplone-templates (5e54eda)](https://github.com/plone/cookieplone-templates/commit/5e54eda4ccc3a9500fc8469c931710ac97b3787a) on 2026-12-03 16:00:44.354148**. A special thanks to all contributors and supporters!

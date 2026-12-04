@@ -1,0 +1,1 @@
+Show the byline of a blog post under its title, as on the Volto site: "by Víctor Fernández de Alba on 7/2/2024". It registers for the `belowTitle` slot, which comes with a Plone Aurora release after 1.0.0-alpha.32. @sneridagh

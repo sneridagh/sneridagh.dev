@@ -96,6 +96,12 @@
   text-align: center;
 }
 
+/* ── The byline of a blog post, under its title ── */
+:where(.content-area .sneridagh-byline) {
+  margin-bottom: var(--space-m);
+  text-align: center;
+}
+
 /* ── Links in text: as light as the text around them ── */
 :where(.content-area .slate-a) {
   font-weight: inherit;

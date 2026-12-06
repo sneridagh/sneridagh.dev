@@ -25,6 +25,26 @@ export function normalizeUid(uid: string): string {
   );
 }
 
+const UUID = /^[\da-f]{8}-[\da-f]{4}-[\da-f]{4}-[\da-f]{4}-[\da-f]{12}$/i;
+
+/**
+ * Uuids in a list field that references items by uid, like `creators` or
+ * `blog_tags`. Plone uids are written as uuids, and values that are no uids
+ * are left out: content from Plone has user ids in `creators`, like `admin`,
+ * which Postgres can't compare with the `uuid` column.
+ * @method toUuids
+ * @param {unknown} value Value of the field.
+ * @returns {string[]} Uuids.
+ */
+export function toUuids(value: unknown): string[] {
+  return Array.isArray(value)
+    ? value
+        .filter((uid): uid is string => typeof uid === 'string')
+        .map(normalizeUid)
+        .filter((uid) => UUID.test(uid))
+    : [];
+}
+
 /**
  * Paths of a document and its parents, like `/`, `/blog`, `/blog/post`.
  * @method getParentPaths

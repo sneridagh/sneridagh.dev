@@ -10,7 +10,7 @@ import type { Json, Knex, Request, Route } from '@plone/nick';
 import { getRootUrl, getUrl, models } from '@plone/nick';
 
 // Internal imports
-import { normalizeUid } from '../helpers/blog';
+import { toUuids } from '../helpers/blog';
 
 /**
  * Types which have authors.
@@ -55,9 +55,7 @@ export async function getAuthors(
     return result;
   }
 
-  const creators: string[] = (req.document.json?.creators || [])
-    .filter((uid: any) => typeof uid === 'string')
-    .map(normalizeUid);
+  const creators = toUuids(req.document.json?.creators);
   let items: any[] = [];
   if (creators.length > 0) {
     const Catalog = models.get('Catalog');

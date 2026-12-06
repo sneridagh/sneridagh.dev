@@ -8,7 +8,7 @@
 import type { Knex } from '@plone/nick';
 
 // Internal imports
-import { findBlog, normalizeUid } from '../helpers/blog';
+import { findBlog, toUuids } from '../helpers/blog';
 
 interface Document {
   uuid: string;
@@ -17,18 +17,6 @@ interface Document {
     creators?: string[];
     blog_tags?: string[];
   };
-}
-
-/**
- * Uids of a list field, in the uuid format.
- * @method uids
- * @param {string[]} value Value of the field.
- * @returns {string[]} Uuids.
- */
-function uids(value?: string[]): string[] {
-  return Array.isArray(value)
-    ? value.filter((uid) => typeof uid === 'string').map(normalizeUid)
-    : [];
 }
 
 /**
@@ -70,7 +58,7 @@ export const blogPost = {
    * @returns {string[]} Uuids of the authors.
    */
   getBlogAuthorUids: function (this: Document): string[] {
-    return uids(this.json.creators);
+    return toUuids(this.json.creators);
   },
 
   /**
@@ -83,7 +71,7 @@ export const blogPost = {
     this: Document,
     trx: Knex.Transaction,
   ): Promise<string[]> {
-    const authors = uids(this.json.creators);
+    const authors = toUuids(this.json.creators);
     if (authors.length === 0) {
       return [];
     }
@@ -111,6 +99,6 @@ export const blogTags = {
    * @returns {string[]} Uuids of the tags.
    */
   getBlogTags: function (this: Document): string[] {
-    return uids(this.json.blog_tags);
+    return toUuids(this.json.blog_tags);
   },
 };

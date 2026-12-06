@@ -180,6 +180,11 @@ services:
       # Blobs in Postgres: no volume for files, one database to back up
       BLOBS: db
       RATE_LIMIT_STORE: postgres
+      # Requests per 15 minutes and client to @search, @querystring-search
+      # and a few other services. Nick's default of 100 is too low: the
+      # frontends send all their requests from one address, and a Mr. Scotty
+      # beam of the whole site needs several requests per item.
+      API_RATE_LIMIT: ${NICK_API_RATE_LIMIT:-100000}
     depends_on:
       - db-nick
     networks:

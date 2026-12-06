@@ -3,14 +3,15 @@ version: '3.8'
 
 services:
 
+  # The canonical site: Aurora on sneridagh.dev, with its content in Nick
   aurora:
     image: ghcr.io/sneridagh/sneridagh-dev-aurora-frontend:${STACK_PARAM:-latest}
     environment:
-      PLONE_API_PATH: http://sneridagh-dev_backend:8080/Plone
-      PLONE_INTERNAL_API_PATH: http://sneridagh-dev_backend:8080/Plone
+      PLONE_API_PATH: http://sneridagh-dev_nick:8081
+      PLONE_INTERNAL_API_PATH: http://sneridagh-dev_nick:8081
       DEBUG: axios
     depends_on:
-      - backend
+      - nick
     networks:
       - nw-internal
       - public
@@ -28,7 +29,7 @@ services:
         - traefik.http.services.svc-frontend-aurora.loadbalancer.server.port=3000
         # Routers
         ## /
-        - traefik.http.routers.rt-frontend-aurora.rule=Host(`aurora.sneridagh.dev`)
+        - traefik.http.routers.rt-frontend-aurora.rule=Host(`sneridagh.dev`)
         - traefik.http.routers.rt-frontend-aurora.entrypoints=https
         - traefik.http.routers.rt-frontend-aurora.tls=true
         - traefik.http.routers.rt-frontend-aurora.tls.certresolver=le
@@ -36,28 +37,21 @@ services:
         - traefik.http.routers.rt-frontend-aurora.middlewares=gzip
         - traefik.http.routers.rt-frontend-aurora.priority=100
 
-        ## Redirect from seven.sneridagh.dev to aurora.sneridagh.dev
-        - "traefik.http.middlewares.mw-redirect-seven-to-aurora.redirectregex.regex=^https://seven.sneridagh.dev(.*)"
-        - "traefik.http.middlewares.mw-redirect-seven-to-aurora.redirectregex.replacement=https://aurora.sneridagh.dev$$1"
-        - "traefik.http.middlewares.mw-redirect-seven-to-aurora.redirectregex.permanent=true"
-        - traefik.http.routers.rt-frontend-seven.rule=Host(`seven.sneridagh.dev`)
-        - traefik.http.routers.rt-frontend-seven.entrypoints=https
-        - traefik.http.routers.rt-frontend-seven.tls=true
-        - traefik.http.routers.rt-frontend-seven.tls.certresolver=le
-        - traefik.http.routers.rt-frontend-seven.middlewares=mw-redirect-seven-to-aurora
-        - traefik.http.routers.rt-frontend-seven.priority=1
-        ## Redirect from rr7.sneridagh.dev to seven.sneridagh.dev
-        - "traefik.http.middlewares.mw-redirect-rr7-to-seven.redirectregex.regex=^https://rr7.sneridagh.dev(.*)"
-        - "traefik.http.middlewares.mw-redirect-rr7-to-seven.redirectregex.replacement=https://aurora.sneridagh.dev$$1"
-        - "traefik.http.middlewares.mw-redirect-rr7-to-seven.redirectregex.permanent=true"
-        - traefik.http.routers.rt-frontend-rr7.rule=Host(`rr7.sneridagh.dev`)
-        - traefik.http.routers.rt-frontend-rr7.entrypoints=https
-        - traefik.http.routers.rt-frontend-rr7.tls=true
-        - traefik.http.routers.rt-frontend-rr7.tls.certresolver=le
-        - traefik.http.routers.rt-frontend-rr7.middlewares=mw-redirect-rr7-to-seven
-        - traefik.http.routers.rt-frontend-rr7.priority=1
+        ## Redirect the former hosts of Aurora (aurora, seven and rr7) to
+        ## sneridagh.dev
+        - "traefik.http.middlewares.mw-redirect-to-sneridagh-dev.redirectregex.regex=^https://(aurora|seven|rr7)\\.sneridagh\\.dev(.*)"
+        - "traefik.http.middlewares.mw-redirect-to-sneridagh-dev.redirectregex.replacement=https://sneridagh.dev$$2"
+        - "traefik.http.middlewares.mw-redirect-to-sneridagh-dev.redirectregex.permanent=true"
+        - traefik.http.routers.rt-frontend-aurora-redirect.rule=Host(`aurora.sneridagh.dev`) || Host(`seven.sneridagh.dev`) || Host(`rr7.sneridagh.dev`)
+        - traefik.http.routers.rt-frontend-aurora-redirect.entrypoints=https
+        - traefik.http.routers.rt-frontend-aurora-redirect.tls=true
+        - traefik.http.routers.rt-frontend-aurora-redirect.tls.certresolver=le
+        - traefik.http.routers.rt-frontend-aurora-redirect.service=svc-frontend-aurora
+        - traefik.http.routers.rt-frontend-aurora-redirect.middlewares=mw-redirect-to-sneridagh-dev
 
 
+  # Volto on volto.sneridagh.dev, with its content in the Plone backend, for
+  # educational purposes
   frontend:
     image: ghcr.io/sneridagh/sneridagh-dev-frontend:${STACK_PARAM:-latest}
     environment:
@@ -81,7 +75,7 @@ services:
         - traefik.http.services.svc-frontend.loadbalancer.server.port=3000
         # Routers
         ## /
-        - traefik.http.routers.rt-frontend.rule=Host(`sneridagh.dev`)
+        - traefik.http.routers.rt-frontend.rule=Host(`volto.sneridagh.dev`)
         - traefik.http.routers.rt-frontend.entrypoints=https
         - traefik.http.routers.rt-frontend.tls=true
         - traefik.http.routers.rt-frontend.tls.certresolver=le
@@ -113,19 +107,11 @@ services:
         # Middlewares
         ## VHM rewrite /++api++/
         - "traefik.http.middlewares.mw-backend-vhm-api.replacepathregex.regex=^/\\+\\+api\\+\\+($$|/.*)"
-        - "traefik.http.middlewares.mw-backend-vhm-api.replacepathregex.replacement=/VirtualHostBase/https/sneridagh.dev:443/Plone/++api++/VirtualHostRoot$$1"
-        ## VHM rewrite /++api++/ seven.sneridagh.dev
-        - "traefik.http.middlewares.mw-backend-vhm-api-seven.replacepathregex.regex=^/\\+\\+api\\+\\+($$|/.*)"
-        - "traefik.http.middlewares.mw-backend-vhm-api-seven.replacepathregex.replacement=/VirtualHostBase/https/seven.sneridagh.dev:443/Plone/++api++/VirtualHostRoot$$1"
-
-        ## VHM rewrite /api/ (Plone NextJS)
-        - "traefik.http.middlewares.mw-backend-vhm-api-alt.replacepathregex.regex=^/api($$|/.*)"
-        ## We remove the incoming /api and just use the path
-        - "traefik.http.middlewares.mw-backend-vhm-api-alt.replacepathregex.replacement=$$1"
+        - "traefik.http.middlewares.mw-backend-vhm-api.replacepathregex.replacement=/VirtualHostBase/https/volto.sneridagh.dev:443/Plone/++api++/VirtualHostRoot$$1"
 
         ## VHM rewrite /ClassicUI/
         - "traefik.http.middlewares.mw-backend-vhm-classic.replacepathregex.regex=^/ClassicUI($$|/.*)"
-        - "traefik.http.middlewares.mw-backend-vhm-classic.replacepathregex.replacement=/VirtualHostBase/https/sneridagh.dev:443/Plone/VirtualHostRoot/_vh_ClassicUI$$1"
+        - "traefik.http.middlewares.mw-backend-vhm-classic.replacepathregex.replacement=/VirtualHostBase/https/volto.sneridagh.dev:443/Plone/VirtualHostRoot/_vh_ClassicUI$$1"
 
         ## Basic Authentication
         ### Note: all dollar signs in the hash need to be doubled for escaping.
@@ -136,29 +122,14 @@ services:
 
         # Routes
         ## /++api++
-        - traefik.http.routers.rt-backend-api.rule=Host(`sneridagh.dev`) && PathPrefix(`/++api++`)
+        - traefik.http.routers.rt-backend-api.rule=Host(`volto.sneridagh.dev`) && PathPrefix(`/++api++`)
         - traefik.http.routers.rt-backend-api.entrypoints=https
         - traefik.http.routers.rt-backend-api.tls=true
         - traefik.http.routers.rt-backend-api.service=svc-backend
         - traefik.http.routers.rt-backend-api.middlewares=gzip,mw-backend-vhm-api
 
-        ## /++api++ seven.sneridagh.dev
-        - traefik.http.routers.rt-backend-api-seven.rule=Host(`seven.sneridagh.dev`) && (PathPrefix(`/++api++`))
-        - traefik.http.routers.rt-backend-api-seven.entrypoints=https
-        - traefik.http.routers.rt-backend-api-seven.tls=true
-        - traefik.http.routers.rt-backend-api-seven.service=svc-backend
-        - traefik.http.routers.rt-backend-api-seven.middlewares=gzip,mw-backend-vhm-api-seven
-        - traefik.http.routers.rt-backend-api-seven.priority=100
-
-        ## /api (NextJS rewrite workaround)
-        - traefik.http.routers.rt-backend-api-alt.rule=Host(`sneridagh.dev`) && PathPrefix(`/api`)
-        - traefik.http.routers.rt-backend-api-alt.entrypoints=https
-        - traefik.http.routers.rt-backend-api-alt.tls=true
-        - traefik.http.routers.rt-backend-api-alt.service=svc-backend
-        - traefik.http.routers.rt-backend-api-alt.middlewares=gzip,mw-backend-vhm-api-alt
-
         ## /ClassicUI
-        - traefik.http.routers.rt-backend-classic.rule=Host(`sneridagh.dev`) && PathPrefix(`/ClassicUI`)
+        - traefik.http.routers.rt-backend-classic.rule=Host(`volto.sneridagh.dev`) && PathPrefix(`/ClassicUI`)
         - traefik.http.routers.rt-backend-classic.entrypoints=https
         - traefik.http.routers.rt-backend-classic.tls=true
         - traefik.http.routers.rt-backend-classic.service=svc-backend

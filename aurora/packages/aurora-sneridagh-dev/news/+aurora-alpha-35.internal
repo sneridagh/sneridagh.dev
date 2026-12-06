@@ -1,0 +1,1 @@
+Update Plone Aurora to 1.0.0-alpha.35, whose `@plone/client` sends the query of listing blocks to Nick encoded once. @sneridagh

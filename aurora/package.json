@@ -37,7 +37,7 @@
   "dependencies": {
     "@plone/aurora": "catalog:",
     "aurora-sneridagh-dev": "workspace:*",
-    "mr-scotty": "1.0.0",
+    "mr-scotty": "1.0.1",
     "react": "catalog:",
     "react-dom": "catalog:",
     "react-router": "catalog:"

@@ -15,6 +15,11 @@ services:
       SECRET: local-development-secret
       NICK_ADMIN_PASSWORD: admin
       BLOBS: db
+      # Requests per 15 minutes and client to @search, @querystring-search
+      # and a few other services. Nick's default of 100 stops a Mr. Scotty
+      # beam of the whole site, and Aurora sends all its requests from one
+      # address.
+      API_RATE_LIMIT: "100000"
       ALLOWED_ORIGINS: http://localhost:3000
       # The image installs sneridagh-dev:default: the site root and an admin
       # user with the password NICK_ADMIN_PASSWORD.

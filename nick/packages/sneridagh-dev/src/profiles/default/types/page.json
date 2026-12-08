@@ -1,0 +1,16 @@
+{
+  "id": "Page",
+  "schema": {
+    "behaviors": [
+      "dublin_core",
+      "dates",
+      "blocks",
+      "versioning",
+      "short_name",
+      "id_from_title",
+      "folderish",
+      "exclude_from_nav",
+      "preview_image_link"
+    ]
+  }
+}

@@ -1,0 +1,1 @@
+Serve sneridagh.dev with Plone Aurora on Nick. Volto and the Plone backend move to volto.sneridagh.dev, kept for educational purposes, and aurora.sneridagh.dev, seven.sneridagh.dev and rr7.sneridagh.dev redirect to sneridagh.dev. @sneridagh

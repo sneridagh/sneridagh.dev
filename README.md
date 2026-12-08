@@ -5,11 +5,11 @@
 [![Backend Tests](https://github.com/sneridagh/sneridagh.dev/actions/workflows/backend.yml/badge.svg)](https://github.com/sneridagh/sneridagh.dev/actions/workflows/backend.yml)
 [![Frontend Tests](https://github.com/sneridagh/sneridagh.dev/actions/workflows/frontend.yml/badge.svg)](https://github.com/sneridagh/sneridagh.dev/actions/workflows/frontend.yml)
 
-This is the repository for the [sneridagh.dev](https://sneridagh.dev) website, a Plone-based site that serves as a portfolio and blog. The site is built using Plone 6.
+This is the repository for the [sneridagh.dev](https://sneridagh.dev) website, a Plone-based site that serves as a portfolio and blog. The site is built with Plone Aurora, the successor to Plone Volto, on the Nick backend.
 
 The project is structured as a monorepo, containing both the backend and frontend codebases, along with devops configurations and documentation.
 
-This is also the repository for the [aurora.sneridagh.dev](https://aurora.sneridagh.dev) website. It's the proof of concept of the same site but served using Plone Aurora, the successor to Plone Volto.
+This is also the repository for the [volto.sneridagh.dev](https://volto.sneridagh.dev) website, the former version of the same site, built with Plone Volto on the Plone 6 backend. It's kept for educational purposes, and its content isn't kept in sync.
 
 ## Quick Start 🏁
 

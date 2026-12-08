@@ -1,0 +1,14 @@
+{
+  "id": "Site",
+  "schema": {
+    "behaviors": [
+      "dublin_core",
+      "dates",
+      "blocks",
+      "versioning",
+      "folderish",
+      "navigation_root",
+      "preview_image_link"
+    ]
+  }
+}

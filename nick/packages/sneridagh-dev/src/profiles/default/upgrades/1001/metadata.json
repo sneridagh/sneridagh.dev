@@ -1,0 +1,7 @@
+{
+  "id": "sneridagh-dev:default",
+  "title": "sneridagh.dev",
+  "description": "Site root and add-ons of sneridagh.dev",
+  "version": 1001,
+  "upgrade": "Add the preview image link to the Site and Page types, for the social preview image."
+}

@@ -80,7 +80,13 @@ services:
         - traefik.http.routers.rt-frontend.tls=true
         - traefik.http.routers.rt-frontend.tls.certresolver=le
         - traefik.http.routers.rt-frontend.service=svc-frontend
-        - traefik.http.routers.rt-frontend.middlewares=gzip
+        - traefik.http.routers.rt-frontend.middlewares=gzip,mw-volto-noindex
+
+        # Middlewares
+        ## Keep search engines from indexing the Volto copy, so that it
+        ## doesn't compete with sneridagh.dev in the results. It stays
+        ## crawlable: search engines must fetch a page to see the header.
+        - traefik.http.middlewares.mw-volto-noindex.headers.customresponseheaders.X-Robots-Tag=noindex
 
   backend:
     image: ghcr.io/sneridagh/sneridagh-dev-backend:${STACK_PARAM:-latest}
@@ -126,14 +132,14 @@ services:
         - traefik.http.routers.rt-backend-api.entrypoints=https
         - traefik.http.routers.rt-backend-api.tls=true
         - traefik.http.routers.rt-backend-api.service=svc-backend
-        - traefik.http.routers.rt-backend-api.middlewares=gzip,mw-backend-vhm-api
+        - traefik.http.routers.rt-backend-api.middlewares=gzip,mw-volto-noindex,mw-backend-vhm-api
 
         ## /ClassicUI
         - traefik.http.routers.rt-backend-classic.rule=Host(`volto.sneridagh.dev`) && PathPrefix(`/ClassicUI`)
         - traefik.http.routers.rt-backend-classic.entrypoints=https
         - traefik.http.routers.rt-backend-classic.tls=true
         - traefik.http.routers.rt-backend-classic.service=svc-backend
-        - traefik.http.routers.rt-backend-classic.middlewares=gzip,mw-backend-auth,mw-backend-vhm-classic
+        - traefik.http.routers.rt-backend-classic.middlewares=gzip,mw-volto-noindex,mw-backend-auth,mw-backend-vhm-classic
 
   nick:
     image: ghcr.io/sneridagh/sneridagh-dev-nick:${STACK_PARAM:-latest}

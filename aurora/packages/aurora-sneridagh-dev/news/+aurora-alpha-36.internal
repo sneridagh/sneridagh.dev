@@ -1,0 +1,1 @@
+Update Plone Aurora to 1.0.0-alpha.36, whose `@plone/publicui` reads the Open Graph image of a `preview_image_link` that Nick returns as a list, so blog posts get `og:image` and a large Twitter card. @sneridagh

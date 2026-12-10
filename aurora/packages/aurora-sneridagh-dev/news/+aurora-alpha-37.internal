@@ -1,0 +1,1 @@
+Update Plone Aurora to 1.0.0-alpha.37, which builds `/robots.txt` and the sitemaps from the REST API instead of the backend's views, so they work with Nick. @sneridagh

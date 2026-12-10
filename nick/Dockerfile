@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 # Nick image for sneridagh.dev: the official plone/nick image plus the add-ons
 # in packages/. See https://github.com/plone/container-nick#add-ons
-ARG NICK_VERSION=3.1.3
+ARG NICK_VERSION=3.1.4
 FROM plone/nick:${NICK_VERSION}
 
 LABEL maintainer="Victor Fernandez de Alba" \

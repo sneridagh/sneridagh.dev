@@ -1,0 +1,1 @@
+Show the lead image of a blog post with Nick, which serializes `preview_image_link` as a list with one item, where Plone serializes one item. @sneridagh

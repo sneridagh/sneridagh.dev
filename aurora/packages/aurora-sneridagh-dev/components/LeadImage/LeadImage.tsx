@@ -3,9 +3,10 @@ import type { Content } from '@plone/types';
 import Image from '@plone/layout/components/Image/Image';
 import config from '@plone/registry';
 
-// A Post's lead image is a relation to an Image (the ICTA behavior).
+// A Post's lead image is a relation to an Image (the ICTA behavior). Plone
+// serializes it as the summary of the Image, Nick as a list with that summary.
 type PostContent = Content & {
-  preview_image_link?: Content | null;
+  preview_image_link?: Content | Content[] | null;
   preview_caption_link?: string | null;
 };
 
@@ -24,8 +25,9 @@ const getLayoutContainerWidth = () => {
  */
 const LeadImage = (props: SlotComponentProps) => {
   const content = props.content as PostContent;
+  const link = content.preview_image_link;
   const image =
-    content.preview_image_link ||
+    (Array.isArray(link) ? link[0] : link) ||
     (content.image ? content : null) ||
     (content.preview_image ? content : null);
 

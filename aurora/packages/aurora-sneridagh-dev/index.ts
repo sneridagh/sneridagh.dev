@@ -4,6 +4,7 @@ import TopBar from './components/TopBar/TopBar';
 import Footer from './components/Footer/Footer';
 import LeadImage from './components/LeadImage/LeadImage';
 import Byline from './components/Byline/Byline';
+import { BLOG_PATH, RSS_RESOURCE } from './helpers/rss';
 
 // No "Log in" link in the header, as on the Volto site: editors go to /login.
 const NoAnonymousTools = () => null;
@@ -50,6 +51,21 @@ export default function install(config: ConfigType) {
     slot: 'belowTitle',
     component: Byline,
     predicates: [ContentTypeCondition(['Post'])],
+  });
+
+  // Every page links to the RSS feed of the blog, for feed readers to find it
+  config.registerUtility({
+    name: 'SneridaghBlogFeed',
+    type: 'contentMetaTags',
+    method: ({ site, publicURL }) => [
+      {
+        tagName: 'link',
+        rel: 'alternate',
+        type: 'application/rss+xml',
+        title: site?.['plone.site_title'] || 'Blog',
+        href: `${publicURL.replace(/\/+$/, '')}${BLOG_PATH}/${RSS_RESOURCE}`,
+      },
+    ],
   });
 
   return config;

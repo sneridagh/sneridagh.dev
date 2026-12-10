@@ -1,0 +1,1 @@
+Update Nick to 3.1.4, which fixes the 500 when saving a preview image from Aurora and adds the `@relations` endpoint. @sneridagh

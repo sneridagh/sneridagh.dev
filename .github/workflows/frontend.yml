@@ -42,6 +42,7 @@ jobs:
           filters: |
             aurora:
               - 'aurora/**'
+              - '.github/workflows/frontend.yml'
             volto:
               - 'frontend/**'
 

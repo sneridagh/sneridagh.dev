@@ -110,6 +110,126 @@ jobs:
           echo '| Unit Tests | ${{ steps.unit.conclusion == 'failure' && '❌' || ' ✅' }} |' >> $GITHUB_STEP_SUMMARY
 
 
+  aurora-code-analysis:
+    runs-on: ubuntu-latest
+    needs: config
+    if: ${{ needs.config.outputs.aurora == 'true' || github.event_name == 'workflow_dispatch' }}
+    defaults:
+      run:
+        working-directory: ./aurora
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Use Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - name: Enable corepack
+        run: |
+          npm install --global corepack@latest
+          corepack enable
+
+      - name: Get pnpm store directory
+        run: echo "STORE_PATH=$(pnpm store path --silent)" >> $GITHUB_ENV
+
+      - uses: actions/cache@v4
+        name: Setup pnpm cache
+        with:
+          path: ${{ env.STORE_PATH }}
+          key: ${{ runner.os }}-pnpm-store-aurora-${{ hashFiles('aurora/pnpm-lock.yaml') }}
+          restore-keys: |
+            ${{ runner.os }}-pnpm-store-aurora-
+
+      - name: Install dependencies
+        run: make install
+
+      - name: Linting
+        if: ${{ success() || failure() }}
+        run: make lint
+
+      - name: i18n sync
+        if: ${{ success() || failure() }}
+        run: make ci-i18n
+
+      - name: Unit Tests
+        if: ${{ success() || failure() }}
+        run: make ci-test
+
+  aurora-acceptance:
+    runs-on: ubuntu-latest
+    needs: config
+    if: ${{ needs.config.outputs.aurora == 'true' || github.event_name == 'workflow_dispatch' }}
+    defaults:
+      run:
+        working-directory: ./aurora
+    env:
+      # The app and the login helper of the tests sign the cookies with it
+      COOKIE_SECRET: acceptance
+      PLONE_API_PATH: http://127.0.0.1:55001/plone
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Use Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - name: Enable corepack
+        run: |
+          npm install --global corepack@latest
+          corepack enable
+
+      - name: Get pnpm store directory
+        run: echo "STORE_PATH=$(pnpm store path --silent)" >> $GITHUB_ENV
+
+      - uses: actions/cache@v4
+        name: Setup pnpm cache
+        with:
+          path: ${{ env.STORE_PATH }}
+          key: ${{ runner.os }}-pnpm-store-aurora-${{ hashFiles('aurora/pnpm-lock.yaml') }}
+          restore-keys: |
+            ${{ runner.os }}-pnpm-store-aurora-
+
+      - name: Install dependencies
+        run: make install
+
+      - name: Start the acceptance backend
+        run: make ci-acceptance-backend-start > "$RUNNER_TEMP/backend.log" 2>&1 &
+
+      - name: Install the Playwright browser
+        run: make install-acceptance
+
+      - name: Build
+        run: make build
+
+      - name: Start the app
+        run: pnpm start:prod > "$RUNNER_TEMP/app.log" 2>&1 &
+
+      - name: Wait for the backend and the app
+        run: |
+          for url in "$PLONE_API_PATH" http://localhost:3000; do
+            timeout 180 bash -c "until curl -sf -o /dev/null $url; do sleep 1; done"
+          done
+
+      - name: Acceptance tests
+        run: make ci-acceptance-test
+
+      - name: Server logs
+        if: ${{ failure() }}
+        run: tail -n 100 "$RUNNER_TEMP"/*.log
+
+      - name: Upload the Playwright report
+        uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: playwright-acceptance-report
+          path: |
+            aurora/playwright-report
+            aurora/acceptance/results
+
   release:
     runs-on: ubuntu-latest
     needs:
